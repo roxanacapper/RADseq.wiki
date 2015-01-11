@@ -34,7 +34,7 @@ For each sample:
 - Index: `samtools index sample.rg.bam`
 - Find intervals for local realignment around indels (GATK): java -Xmx8g -jar GenomeAnalysisTK.jar -I sample.rg.bam -R genome.fasta -T RealignerTargetCreator -o sample.intervals`
 - Realign individual files around those positions: `java -Xmx8g -jar GenomeAnalysisTK.jar -I sample.rg.bam -R genome.fasta -T IndelRealigner -targetIntervals sample.intervals -o sample.realigned.bam`
-- 
+
 
 
 
@@ -43,6 +43,7 @@ For each sample:
 
 Which mapper to use?
 ===
+
 - Bowtie 0.12.8: 
      - does not support gapped reads.  This could be nice if you want to, you know, ignore real biology and real indels, but could also lead to lots of mis-called SNPs...  (imagine if you have a true indel and ignore it; you'll get a string of "SNPs" immediately downstream, which could be spuriously retained in your analysis.  Also, this problem could be exacerbated in Type IIB RAD because of the short reads and lack of flanking sequences around the cut sites.
      - Possibly forces SNP artifacts by mapping suboptimal reads.  It looks like we get many mis-mapped reads rather than non-mapped reads.
