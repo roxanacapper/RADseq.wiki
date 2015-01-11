@@ -69,12 +69,12 @@ Converting .sam to something more useful:
 Adding Read Groups:
 ===
 
-Read groups associate lots of important information to each sample.  You want to use Picard for this step.  
+Read groups associate lots of important information to each sample.  GATK requires this information to develop group-specific error models.  You'll want to use Picard for this step.  This [Galaxy Repository](https://toolshed.g2.bx.psu.edu/repository/display_tool?repository_id=c45d6c51a4fcfc6c&tool_config=database%2Fcommunity_files%2F000%2Frepo_259%2Fpicard_AddOrReplaceReadGroups.xml&changeset_revision=bf1c3f9f8282) has a nice explanation of RGs.
 
-RGID = 
-RGLB =
-RGPL = 
-RGPU =
-RGSM = 
+* RGID = Read Group ID; unique name for each sequenced unit (for example, if you sequenced individual1 across two lanes, you'll have two sets of this: ind1_lane1 and ind1_lane2)
+* RGSM = RG Sample Name; "ind1" regardless of lane.  GATK considers all identical SM units to be part of the same sample.
+* RGLB = RG Library; important for marking molecular duplicates; for example, sequencing the same library over multiple lanes.
+* RGPL = Platform (e.g., illumina)
+* RGPU = Platform Unit (run barcode) (not required)
 
-`java -Xmx 8g -jar AddOrReplaceReadGroups.jar INPUT=sample.sorted.bam OUTPUT=sample.rg.bam RGID= RGLB= RGPL= RGPU= RGSM=`
+`java -Xmx 8g -jar AddOrReplaceReadGroups.jar INPUT=sample.sorted.bam OUTPUT=sample.rg.bam RGID="job_lane" RGLB="Q1" RGPL="illumina" RGPU="barcode.lane" RGSM="ind1"`
