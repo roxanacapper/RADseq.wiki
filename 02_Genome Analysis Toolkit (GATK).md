@@ -26,11 +26,13 @@ BQSR
 Second-pass multi-sample UnifiedGenotyper
 ===
 Calling variants across all samples.  <<Discuss the benefits to using all samples to inform genotypes for each individual>>
+
 1.  Do a second-pass, multi-sample UnifiedGenotyper run for all individuals: `java -Xmx24g -jar ../GenomeAnalysisTK.jar -nct 4 -nt 4 -R genome.fasta -T UnifiedGenotyper -I sample.bqsr_recalib.bam -I sample2.bqsr_recalib.bam -o GATK.raw_snps.vcf`
 
 VQSR
 ===
-**Note**: -- optional; <<discuss benefits and disadvantages of using VQSR at all>>.
+**Note**: -- optional; **discuss benefits and disadvantages of using VQSR at all**.
+
 1.  Extract the 90th percentile of SNPs from this population-wide vcf for VQSR training: `find_top_percentile.pl GATK.raw_snps.vcf 90 90 GATK.raw.top_90_snps.vcf`
 2.  Reorder SNPs in the top_vcf file to match the order in the genome file: `reorder_vcf_to_match_genome.pl genome.fasta GATK.raw.top_90_snps.vcf GATK.raw.reordered_top_90_snps.vcf`
 3.  VQSR VariantRecalibrator - use these "true SNPs" to train VQSR: `java -Xmx20g -jar GenomeAnalysisTK.jar -T VariantRecalibrator -nt 4 -R genome.fasta -input GATK.four_pops.raw_snps.vcf -resource:top90p_snps,known=true,training=true,truth=true,prior=10.0 GATK.raw.reordered_top_90_snps.vcf -recalFile vqsr.output.recal --tranches_file vqsr.output.tranches -mode SNP -rscriptFile vqsr.output.plots.R -an QD -an HaplotypeScore -an MQRankSum -an ReadPosRankSum`   
