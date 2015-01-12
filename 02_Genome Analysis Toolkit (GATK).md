@@ -39,3 +39,7 @@ VQSR
 4.  VQSR ApplyRecalibration for SNPs only, not INDELS: `java -Xmx20g -jar GenomeAnalysisTK.jar -T ApplyRecalibration -nt 4 -R genome.fasta -input GATK.raw_snps.vcf --ts_filter_level 99.0 -tranchesFile vqsr.output.tranches  -recalFile vqsr.output.recal -mode SNP -o UnifedGenotyper.post-vqsr_snps.vcf
 5.  Sanity check: visualize a few of these SNPs in IGV 
 6.  Determine what cut-off values to use for filtering SNPs based on VQSR results
+
+Final vcf filtering
+===
+This is indeed subjective.  **discuss**
