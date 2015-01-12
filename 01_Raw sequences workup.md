@@ -3,7 +3,7 @@ Overview
 
 What do you do with sequence data fresh off the machine?  How do you go from raw data to SNP genotypes?
 
-This tutorial assumes that you have a genetic reference for mapping; it doesn't cover __de novo__ mapping and genotyping.  For that, I think Misha Matz has a nice resource: http://sourceforge.net/projects/denovo2brad/
+This tutorial assumes that you have a genetic reference for mapping; it doesn't cover _de novo_ mapping and genotyping.  For that, I think Misha Matz has a nice resource: http://sourceforge.net/projects/denovo2brad/
 
 This tutorial also assumes that your individual samples are already separated out from the total sequence run by barcodes.  Directions to do this can be found elsewhere if your sequencing center didn't do it for you.
 
@@ -83,3 +83,13 @@ Index prepared files:
 ===
 
 `samtools index sample.rg.bam`
+
+Prepare genome reference for GATK:
+===
+Make a reference dictionary for your genome resource (Picard):
+
+`java -Xmx1G -jar CreateSequenceDictionary.jar REFERENCE=genome.fasta OUTPUT=genome.dict`
+
+And make a fasta index file (samtools):
+
+`samtools faidx genome.fasta`
