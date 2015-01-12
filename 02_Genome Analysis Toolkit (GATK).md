@@ -1,7 +1,19 @@
+GATK
+===
+1.  Local realignment around indels
+2.  First-pass UnifiedGenotyper on individuals
+3.  BQSR
+4.  Second-pass multi-sample UnifiedGenotyper
+5.  VQSR (optional)
+6.  Final vcf filtering
 
+Local realignment around indels:
+===
+1.  Find intervals for local realignment around indels (GATK): java -Xmx8g -jar GenomeAnalysisTK.jar -I sample.rg.bam -R genome.fasta -T RealignerTargetCreator -o sample.intervals`
+2. Realign individual files around those positions: `java -Xmx8g -jar GenomeAnalysisTK.jar -I sample.rg.bam -R genome.fasta -T IndelRealigner -targetIntervals sample.intervals -o sample.realigned.bam`
 
-5. Find intervals for local realignment around indels (GATK): java -Xmx8g -jar GenomeAnalysisTK.jar -I sample.rg.bam -R genome.fasta -T RealignerTargetCreator -o sample.intervals`
-6. Realign individual files around those positions: `java -Xmx8g -jar GenomeAnalysisTK.jar -I sample.rg.bam -R genome.fasta -T IndelRealigner -targetIntervals sample.intervals -o sample.realigned.bam`
+First-pass UnifiedGenotyper on individuals
+===
 7. Do a first-pass UnifiedGenotyper run on each INDIVIDUAL sample: `java -Xmx8g -jar GenomeAnalysisTK.jar -nct 4 -nt 4 -R genome.fasta -T UnifiedGenotyper -I sample.realigned.bam -o sample.UG_first-pass.vcf`
 8.  Extract the 90th percentile and above of those identified SNPs (must be in top 90 percentile for both QUAL and QC scores): `find_top_percentile.pl sample.UG_first-pass.vcf 90 90 sample.top_snps.vcf`
 9.  Reorder this new top_snps.vcf file to match the order of the genome (GATK is picky): `reorder_vcf_to_match_genome.pl genome.fasta sample.top_snps.vcf sample.top_snps.reordered.vcf`
