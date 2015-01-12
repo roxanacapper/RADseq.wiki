@@ -25,7 +25,7 @@ BQSR
 
 Second-pass multi-sample UnifiedGenotyper
 ===
-Calling variants across all samples.  <<Discuss the benefits to using all samples to inform genotypes for each individual>>
+Calling variants across all samples.  **Discuss the benefits to using all samples to inform genotypes for each individual**
 
 1.  Do a second-pass, multi-sample UnifiedGenotyper run for all individuals: `java -Xmx24g -jar ../GenomeAnalysisTK.jar -nct 4 -nt 4 -R genome.fasta -T UnifiedGenotyper -I sample.bqsr_recalib.bam -I sample2.bqsr_recalib.bam -o GATK.raw_snps.vcf`
 
