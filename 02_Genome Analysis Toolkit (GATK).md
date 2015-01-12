@@ -9,7 +9,7 @@ GATK Overview
 
 Local realignment around indels:
 ===
-1.  Find intervals for local realignment around indels (GATK): java -Xmx8g -jar GenomeAnalysisTK.jar -I sample.rg.bam -R genome.fasta -T RealignerTargetCreator -o sample.intervals`
+1.  Find intervals for local realignment around indels (GATK): `java -Xmx8g -jar GenomeAnalysisTK.jar -I sample.rg.bam -R genome.fasta -T RealignerTargetCreator -o sample.intervals`
 2. Realign individual files around those positions: `java -Xmx8g -jar GenomeAnalysisTK.jar -I sample.rg.bam -R genome.fasta -T IndelRealigner -targetIntervals sample.intervals -o sample.realigned.bam`
 
 First-pass UnifiedGenotyper on individuals
