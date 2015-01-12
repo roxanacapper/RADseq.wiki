@@ -36,8 +36,8 @@ VQSR
 1.  Extract the 90th percentile of SNPs from this population-wide vcf for VQSR training: `find_top_percentile.pl GATK.raw_snps.vcf 90 90 GATK.raw.top_90_snps.vcf`
 2.  Reorder SNPs in the top_vcf file to match the order in the genome file: `reorder_vcf_to_match_genome.pl genome.fasta GATK.raw.top_90_snps.vcf GATK.raw.reordered_top_90_snps.vcf`
 3.  VQSR VariantRecalibrator - use these "true SNPs" to train VQSR: `java -Xmx20g -jar GenomeAnalysisTK.jar -T VariantRecalibrator -nt 4 -R genome.fasta -input GATK.four_pops.raw_snps.vcf -resource:top90p_snps,known=true,training=true,truth=true,prior=10.0 GATK.raw.reordered_top_90_snps.vcf -recalFile vqsr.output.recal --tranches_file vqsr.output.tranches -mode SNP -rscriptFile vqsr.output.plots.R -an QD -an HaplotypeScore -an MQRankSum -an ReadPosRankSum`   
-4.  VQSR ApplyRecalibration for SNPs only, not INDELS: `java -Xmx20g -jar GenomeAnalysisTK.jar -T ApplyRecalibration -nt 4 -R genome.fasta -input GATK.raw_snps.vcf --ts_filter_level 99.0 -tranchesFile vqsr.output.tranches  -recalFile vqsr.output.recal -mode SNP -o UnifedGenotyper.post-vqsr_snps.vcf
-5.  Sanity check: visualize a few of these SNPs in IGV 
+4.  VQSR ApplyRecalibration for SNPs only, not INDELS: `java -Xmx20g -jar GenomeAnalysisTK.jar -T ApplyRecalibration -nt 4 -R genome.fasta -input GATK.raw_snps.vcf --ts_filter_level 99.0 -tranchesFile vqsr.output.tranches  -recalFile vqsr.output.recal -mode SNP -o UnifedGenotyper.post-vqsr_snps.vcf`
+5.  Sanity check: visualize a few of these SNPs in [IGV](http://www.broadinstitute.org/igv/) 
 6.  Determine what cut-off values to use for filtering SNPs based on VQSR results
 
 Final vcf filtering
