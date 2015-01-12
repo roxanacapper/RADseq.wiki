@@ -20,8 +20,8 @@ BQSR
 ===
 1.  Extract the 90th percentile and above of those identified SNPs (must be in top 90 percentile for both QUAL and QC scores): `find_top_percentile.pl sample.UG_first-pass.vcf 90 90 sample.top_snps.vcf`
 2.  Reorder this new top_snps.vcf file to match the order of the genome (GATK is picky): `reorder_vcf_to_match_genome.pl genome.fasta sample.top_snps.vcf sample.top_snps.reordered.vcf`
-3. Use the top_snps.vcf to make a bqsr.grp file: `java -Xmx8g -jar GenomeAnalysisTK.jar -T BaseRecalibrator -I sample.realigned.bam -R genome.fasta -knownSites sample.GATK.top_snps_reordered.vcf -o sample.recalib_data.grp
-4. Use the bqsr.grp file to reprint a recalibrated bam file: `java -Xmx8g -jar GenomeAnalysisTK.jar -T PrintReads -R genome.fasta -I sample.realigned.bam -BQSR sample.recalib_data.grp -o sample.bqsr_recalib.bam
+3. Use the top_snps.vcf to make a bqsr.grp file: `java -Xmx8g -jar GenomeAnalysisTK.jar -T BaseRecalibrator -I sample.realigned.bam -R genome.fasta -knownSites sample.GATK.top_snps_reordered.vcf -o sample.recalib_data.grp`
+4. Use the bqsr.grp file to reprint a recalibrated bam file: `java -Xmx8g -jar GenomeAnalysisTK.jar -T PrintReads -R genome.fasta -I sample.realigned.bam -BQSR sample.recalib_data.grp -o sample.bqsr_recalib.bam`
 
 Second-pass multi-sample UnifiedGenotyper
 ===
