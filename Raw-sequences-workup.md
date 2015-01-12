@@ -78,3 +78,8 @@ Read groups associate lots of important information to each sample.  GATK requir
 * RGPU = Platform Unit (run barcode) (not required)
 
 `java -Xmx 8g -jar AddOrReplaceReadGroups.jar INPUT=sample.sorted.bam OUTPUT=sample.rg.bam RGID="job_lane" RGLB="Q1" RGPL="illumina" RGPU="barcode.lane" RGSM="ind1"`
+
+Index prepared files:
+===
+
+`samtools index sample.rg.bam`
