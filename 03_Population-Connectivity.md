@@ -44,3 +44,10 @@ Vcftools:
 #### Now that you have a single Fst value for each population pair:
 
 Determine significance via a Mantel test - basically, this test permutes a supplied matrix of distances/Fst values to find if Fst is indeed correlated with distance; compares to the null expectation.  
+
+**Details**
+
+#### Interpretation:
+
+The **r**=X value explains X% of the variation across your populations.
+The **pval** is significance.  Lower is better.
