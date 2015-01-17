@@ -31,9 +31,9 @@ For my data, the BayeScan's averaged (global) Fst per population pair is mostly 
 BayeScan approach:
 
 1.  Run BayeScan -- **details**
-2.  Identify outliers: [R] scripts packaged with BayeScan
+2.  Identify outliers, if you're doing that: [R] scripts packaged with BayeScan
 2.  Exclude outliers, if you're doing that: `extract_vcf_entries.pl YES/NO` -> `outliers_only.vcf, neutral_only.vcf`
-3.  Average Fst over all loci: `calc_global_bayescan_fst.pl`
+3.  Average Fst over all (remaining) loci: `calc_global_bayescan_fst.pl`
 
 Vcftools:
 
@@ -43,4 +43,4 @@ Vcftools:
 
 #### Now that you have a single Fst value for each population pair:
 
-Determine significance via a Mantel test - basically, it permutes a matrix of distances/Fst values to find if Fst is indeed correlated with distance; compares to null expectation.    
+Determine significance via a Mantel test - basically, this test permutes a supplied matrix of distances/Fst values to find if Fst is indeed correlated with distance; compares to the null expectation.  
