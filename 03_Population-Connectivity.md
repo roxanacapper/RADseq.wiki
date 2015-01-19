@@ -5,7 +5,7 @@
      1. What data to use?  
           1. Neutral, outliers, both?
           2. Amount of data that fastSTRUCTURE can handle; how much improvement over regular STRUCTURE? 
-          3.  Filter SNPs by minor allele frequency?
+          3. Filter SNPs by minor allele frequency?
      2. Directions for usage 
      3. Interpreting results 
 3. ~~STRUCTURE~~ NOTE: this was the workaround before the development of fastSTRUCTURE.  For regular STRUCTURE, I was limited to about 1/18th of the total SNPs I had in hand, computationally.
@@ -53,6 +53,18 @@ Determine significance via a Mantel test - basically, this test permutes a suppl
 
 The Mantel test **r**=X value explains X% of the variation across your populations.
 The **pval** is significance.  Lower is better, obvs.
+
+***
+
+###fastSTRUCTURE
+
+- What data to use?  
+    - outliers vs neutral vs both
+    - amount of data it can handle
+    - MAF discussion
+- Directions for use
+- Interpretation of results
+
 
 ***
 
