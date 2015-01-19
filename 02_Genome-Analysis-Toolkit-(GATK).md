@@ -5,7 +5,7 @@ GATK Overview
 3.  Base quality score recalibration (BQSR)
 4.  Second-pass multi-sample UnifiedGenotyper
 5.  Variant quality score recalibration (VQSR) (optional)
-6.  Final vcf filtering
+6.  Final vcf filtering - Include all genotyped bases or variants only?
 
 Local realignment around indels:
 ===
@@ -43,3 +43,10 @@ VQSR
 Final vcf filtering
 ===
 This is indeed subjective.  **discuss**
+
+Note: for some downstream applications it's really important to have GATK print ("emit") all confidently genotyped bases, not just a list of all SNPs.  You can always extract variants_only for other applications and have two files to work with (see scripts `vcf_extract_polymorphic_sites.pl` and `remove_monomorphs_from_vcf.pl`) but if you try to calculate Tajima's D or pi or a few other things using SNPs only you'll regret it.
+
+### Extracting variant-only sites from an all_genotyped.vcf file:
+
+1.  `vcf_extract_polymorphic_sites.pl` extracts all loci that have an alternate allele (any alternate allele); i.e., anything other than '.' in the ALT column of the vcf.
+2.  `remove_monomorphs_from_vcf.pl` goes into the vcf with alternate alleles only and removes loci that are monomorphic for that alternate allele.  
