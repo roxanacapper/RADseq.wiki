@@ -1,10 +1,14 @@
 ### How are the populations connected? 
 
-1. STRUCTURE for a visualization of connectivity
-     * Consideration: to filter SNPs by minor allele frequency or not?
-     * To use all (mostly neutral) SNPs or to use only previously-identified outlier SNPs?
-     * Use a subset of SNPs for computational efficiency
-2. Global Fst vs. distance (Isolation by Distance) graphing and significance
+1. Global Fst vs. distance (Isolation by Distance) graphing and significance
+2. [fastSTRUCTURE](http://rajanil.github.io/fastStructure/) for a visualization of connectivity using large SNP data sets (v. 1.0, Dec 2014)
+     1. What data to use?  
+          1. Neutral, outliers, both?
+          2. Amount of data that fastSTRUCTURE can handle; how much improvement over regular STRUCTURE? 
+          3.  Filter SNPs by minor allele frequency?
+     2. Directions for usage 
+     3. Interpreting results 
+3. ~~STRUCTURE~~ NOTE: this was the workaround before the development of fastSTRUCTURE.  For regular STRUCTURE, I was limited to about 1/18th of the total SNPs I had in hand, computationally.
 
 ***
 
