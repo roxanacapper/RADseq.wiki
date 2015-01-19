@@ -10,7 +10,24 @@
 
 ### STRUCTURE
 
-Filler
+STRUCTURE is a program that is good for visualizing population structure within a metapopulation.  **discuss** pros, cons, controversial usage, that some people really don't like this, etc.
+
+Things to think about: 
+
+1.  How many loci to include?  This is likely limited by the computational power available.  I had problems running STRUCTURE with more than 3,000 SNPs at a time, so the following includes directions for extracting a subset of SNPs from your main file.  It's not a bad idea to run STRUCTURE on a few different subsets to check for convergence as well.
+2.  SNPs to include: 
+     1.  _a mixture of outliers and neutral loci_: but STRUCTURE assumes neutrality, so maybe it's a bad idea to include outliers? 
+     2.  _neutral loci only_
+     3.  _outlier loci only_: Can you see gene trees or gene clusters/linked loci (yes, even in STRUCTURE which assumes zero linked loci), to reveal pop history, unusual patterns, anything else?  It's pretty likely that you'll see very strong structure because by definition these loci have different frequencies in each population... But, on the other hand, maybe something cool will fall out.  Not a bad idea to check this out at the very least; also, it runs pretty quickly because you probably have far fewer outliers than neutral loci.
+
+Note:  For sure this is an inefficient approach, but it's a homemade approach that worked for me.  As always, feel free to optimize it for your own data and usages.
+
+1.  Convert your vcf file into genepop format: `vcf2genepop.pl vcf=variants.vcf pops=K,M,N,O,S > variants.genepop`
+2.  Split that genepop into pieces.  `genepop_split.pl variants.genepop 18 r`  (18 = number of pieces to subset into, 'r' = select loci randomly)
+3.  Convert subset.genepop file into structure format with PGCSpider (remember, make your .spid file during an initial run of PGDSpider with the GUI): `java -jar PGDSpider2-cli.jar -inputfile subset.genepop -inputformat GENEPOP -outputfile subset.structure -outputformat STRUCTURE -spid genepop2structure.spid
+4.  Run STRUCTURE on the command line.  Depending on what you're doing, you'll likely run multiple values of K for multiple replicates. `structure -K 2 -i subset.structure -o subset_k2_r1.out`
+5.  Run **CLUMPP**; see http://bodegaphylo.wikispot.org/Structure for a great resource
+6.  Run **DISTRUCT**; see http://bodegaphylo.wikispot.org/Structure for a great resource
 
 ***
 
