@@ -66,6 +66,7 @@ The **pval** is significance.  Lower is better, obvs.
 - Interpretation of results
 
 How-to:
+
 1.  Convert vcf to genepop: `vcf2genepop.pl vcf=variants.vcf pops=K,M,Ni,O,S > variants.genepop`
 2.  Convert genepop to structure format (generate .spid beforehand): `java -jar PGDSpider2-cli.jar -inputfile subset.genepop -inputformat GENEPOP -outputfile subset.structure -outputformat STRUCTURE -spid genepop2structure.spid`
 3.  Run fastStructure on the file (all 50k SNPs), k=1..7, x5 each k: `python $WORK/RoxyTools/fastStructure/structure.py --input=variants.structure --format=str --output=var.k1_r1.out`
