@@ -56,7 +56,7 @@ The **pval** is significance.  Lower is better, obvs.
 
 ***
 
-###fastSTRUCTURE
+### fastSTRUCTURE
 
 - What data to use?  
     - outliers vs neutral vs both
@@ -67,6 +67,7 @@ The **pval** is significance.  Lower is better, obvs.
 
 How-to:
 
+1.  fastStructure can only handle biallelic variants; check and remove any loci that have additional variants.  `vcf_remove_triallelics.pl`
 1.  Convert vcf to genepop: `vcf2genepop.pl vcf=variants.vcf pops=K,M,Ni,O,S > variants.genepop`
 2.  Convert genepop to structure format (generate .spid beforehand): `java -jar PGDSpider2-cli.jar -inputfile subset.genepop -inputformat GENEPOP -outputfile subset.structure -outputformat STRUCTURE -spid genepop2structure.spid`
 3.  Run fastStructure on the file (all 50k SNPs), k=1..7, x5 each k: `python $WORK/RoxyTools/fastStructure/structure.py --input=variants.structure --format=str --output=var.k1_r1.out`
