@@ -65,6 +65,11 @@ The **pval** is significance.  Lower is better, obvs.
 - Directions for use
 - Interpretation of results
 
+How-to:
+1.  Convert vcf to genepop: `vcf2genepop.pl vcf=variants.vcf pops=K,M,Ni,O,S > variants.genepop`
+2.  Convert genepop to structure format (generate .spid beforehand): `java -jar PGDSpider2-cli.jar -inputfile subset.genepop -inputformat GENEPOP -outputfile subset.structure -outputformat STRUCTURE -spid genepop2structure.spid`
+3.  Run fastStructure on the file (all 50k SNPs), k=1..7, x5 each k: `python $WORK/RoxyTools/fastStructure/structure.py --input=variants.structure --format=str --output=var.k1_r1.out`
+4.  Select the "best" k value: `python chooseK.py --input=var.k1_r1.out`
 
 ***
 
@@ -85,7 +90,7 @@ Note:  For sure this is an inefficient approach, but it's a homemade approach th
 
 1.  Convert your vcf file into genepop format: `vcf2genepop.pl vcf=variants.vcf pops=K,M,N,O,S > variants.genepop`
 2.  Split that genepop into pieces.  `genepop_split.pl variants.genepop 18 r`  (18 = number of pieces to subset into, 'r' = select loci randomly)
-3.  Convert subset.genepop file into structure format with PGCSpider (remember, make your .spid file during an initial run of PGDSpider with the GUI): `java -jar PGDSpider2-cli.jar -inputfile subset.genepop -inputformat GENEPOP -outputfile subset.structure -outputformat STRUCTURE -spid genepop2structure.spid
+3.  Convert subset.genepop file into structure format with PGCSpider (remember, make your .spid file during an initial run of PGDSpider with the GUI): `java -jar PGDSpider2-cli.jar -inputfile subset.genepop -inputformat GENEPOP -outputfile subset.structure -outputformat STRUCTURE -spid genepop2structure.spid`
 4.  Run STRUCTURE on the command line.  Depending on what you're doing, you'll likely run multiple values of K for multiple replicates. `structure -K 2 -i subset.structure -o subset_k2_r1.out`
 5.  Run **CLUMPP**; see http://bodegaphylo.wikispot.org/Structure for a great resource
 6.  Run **DISTRUCT**; see http://bodegaphylo.wikispot.org/Structure for a great resource
