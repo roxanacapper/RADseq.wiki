@@ -73,7 +73,7 @@ How-to:
 4.  Convert genepop to structure format (generate .spid beforehand): `java -jar PGDSpider2-cli.jar -inputfile subset.genepop -inputformat GENEPOP -outputfile subset.structure -outputformat STRUCTURE -spid genepop2structure.spid`
 3.  Run fastStructure on the file (all 50k SNPs), k=1..7, x5 each k: `python $WORK/RoxyTools/fastStructure/structure.py --input=variants.structure --format=str --output=var.k1_r1.out`
 4.  Select the "best" k value according to the file root name: `python chooseK.py --input=var.out`
-5.  Make some distruct plots (can supply labels via --popfile).  I have to do this locally.
+5.  Make some distruct plots (can supply labels via --popfile).  I have to do this locally.  `python /Applications/fastStructure/distruct.py -K 8 --input=var.out --output=K8 --popfile=labels.tab --title=K8`
 
 ***
 
