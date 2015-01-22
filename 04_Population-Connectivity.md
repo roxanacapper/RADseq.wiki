@@ -8,7 +8,7 @@
           3. Filter SNPs by minor allele frequency?
      2. Directions for usage 
      3. Interpreting results 
-3. ~~STRUCTURE~~ NOTE: this was the workaround before the development of fastSTRUCTURE.  For regular STRUCTURE, I was limited to about 1/18th of the total SNPs I had in hand, computationally.
+3. ~~STRUCTURE~~ NOTE: this was the workaround before the development of fastSTRUCTURE.  For regular STRUCTURE, I was limited to about 1/18th of the total SNPs I had in hand, computationally.  However; I honestly didn't see any significant differences between using 3,000 SNPs (classic STRUCTURE) vs. 50,000 SNPs (fastStr)...  But, my populations are also pretty similar across the board, so maybe you'd get a huge increase in resolution for more complex situations.
 
 ***
 
