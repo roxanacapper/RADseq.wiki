@@ -30,6 +30,8 @@ Here, we used:
 
 ### Weighted sliding windows
 
+1.  Calculate Fst per locus with Kirkpatrick's equation: Fst = (p1 – p2)^2 / (4 pBar qBar).  Nothing fancy, just a straight-up Fst calculation per line of the vcf file.  You get to add weighted sliding windows later, then permute etc. to find significance after that. `vcf2fst_per_locus.pl`
+
 ***
 
 ### vcftools
