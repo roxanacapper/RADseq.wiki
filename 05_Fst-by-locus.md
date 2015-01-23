@@ -17,8 +17,11 @@ Here, we used:
 
 ### BayeScan
 
-1.  Extract population pairs from all_pops.vcf:
-2.  vcf to a bayescan-formatted file
+1.  Extract population pairs from all_pops.vcf: 
+      1.  `extract_two_pops_from_vcf.pl`
+      2.  `remove_monomorphs_from_vcf.pl`
+2.  Convert vcf to a bayescan-formatted file:
+      1.  `java -jar PGDSpider2-cli.jar -inputfile variants.vcf -inputformat VCF -outputfile variants.bayescan -outputformat GESTE_BAYE_SCAN -spid vcf2bayescan.spid`
 
 ***
 
