@@ -37,6 +37,9 @@ Here, we used:
 
 Fst = (p1 – p2)^2 / (4 pBar qBar)
 
+1.  Extract population pairs from all_pops.vcf: 
+      1.  `extract_two_pops_from_vcf.pl`
+      2.  `remove_monomorphs_from_vcf.pl`
 1.  Calculate Fst per locus: `vcf2fst_per_locus.pl`
 2.  Smooth those initial values: `fst2gauss_v2.pl`
 3.  Permute the raw values however many times (1,000x, 10,000x): `permute_fst.pl`
