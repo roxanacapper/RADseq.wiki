@@ -29,7 +29,10 @@ Here, we used:
       1.  `java -jar PGDSpider2-cli.jar -inputfile variants.vcf -inputformat VCF -outputfile variants.bayescan -outputformat GESTE_BAYE_SCAN -spid vcf2bayescan.spid`
 3.  Run bayescan: `bayescan_2.1 KxM.bayescan -threads 12`
 4.  While BayeScan is running, translate the locus numbers to the locus names, which are inherently more useful for downstream applications.  Luckily this is pretty easy -- just extract the chrom and pos columns from EACH vcf file for EACH pop pair (contig name and positions might be [are] different among files due to the `remove_monomorphs_from_vcf.pl` step.)  Here is a stupid script to just do this for you without any knowledge of awk, etc.: `vcf_extract_chrom_pos.pl`
-5.  (waiting while running)
+5.  Identify outliers in [R] using scripts packaged with BayeScan:
+      1.  run full `plot_R.r` to source it
+      2.  `kxm <- plot_bayescan('KxM.baye_fst.txt',0,FDR=0.05)`
+      3.  `write(kxm$outliers,file="KxN.outliers",ncolumns=1)`
 
 ***
 
@@ -44,6 +47,9 @@ Fst = (p1 – p2)^2 / (4 pBar qBar)
 2.  Smooth those initial values (this file will be your data): `fst2gauss_v2.pl`
 3.  Permute the **raw** values however many times (1,000x, 10,000x) (this file will be your background): `permute_fst.pl`
 4.  Smooth each permutation: `smooth_permuted_fsts.pl`
+
+--- waiting ---
+
 5.  Read output of that file into [R] and check the resolution of the distribution. (1000x isn't as resolved as would be nice; try 10,000x)
 6.  Calculate p-values for each permutation: `fst_pvalues.pl`
 7.  Adjust p-vals for FDR rate (Benjamini-Hochberg) in [R]: `p.adj <-p.adjust(pvals$V3,"BH",length(pvals$V3))`
