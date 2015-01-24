@@ -41,8 +41,8 @@ Fst = (p1 – p2)^2 / (4 pBar qBar)
       1.  `extract_two_pops_from_vcf.pl`
       2.  `remove_monomorphs_from_vcf.pl`
 1.  Calculate Fst per locus: `vcf2fst_per_locus.pl`
-2.  Smooth those initial values: `fst2gauss_v2.pl`
-3.  Permute the raw values however many times (1,000x, 10,000x): `permute_fst.pl`
+2.  Smooth those initial values (this file will be your data): `fst2gauss_v2.pl`
+3.  Permute the **raw** values however many times (1,000x, 10,000x) (this file will be your background): `permute_fst.pl`
 4.  Smooth each permutation: `smooth_permuted_fsts.pl`
 5.  Read output of that file into [R] and check the resolution of the distribution. (1000x isn't as resolved as would be nice; try 10,000x)
 6.  Calculate p-values for each permutation: `fst_pvalues.pl`
