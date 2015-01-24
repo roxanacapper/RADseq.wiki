@@ -1,4 +1,7 @@
-Goal here: find Fst values per locus, then identify outlier loci (permutation, bootstrapping) and annotate those regions of the genome.
+Goals here: 
+
+1.  Find Fst values per locus, then identify outlier loci (permutation, bootstrapping) and annotate those regions of the genome.
+2.  Make a figure with Fst values (smoothed + permuted background levels) against contigs lined up in the correct order
 
 Discuss:
 
@@ -17,9 +20,11 @@ Here, we used:
 
 ### BayeScan
 
+- Not necessary to smooth/permute/etc these results.  False discovery rates (FDR) can be calculated
+
 1.  Extract population pairs from all_pops.vcf: 
       1.  `extract_two_pops_from_vcf.pl`
-      2.  `remove_monomorphs_from_vcf.pl`  (**why is this important?  see email correspondence**)
+      2.  `remove_monomorphs_from_vcf.pl`  (**why is this important?**  i.e., including many data points of Fst = 0 will for sure bias the averages lower.  see email correspondence.)
 2.  Convert vcf to a bayescan-formatted file:
       1.  `java -jar PGDSpider2-cli.jar -inputfile variants.vcf -inputformat VCF -outputfile variants.bayescan -outputformat GESTE_BAYE_SCAN -spid vcf2bayescan.spid`
 3.  Run bayescan: `bayescan_2.1 KxM.bayescan -threads 12`
@@ -30,7 +35,16 @@ Here, we used:
 
 ### Weighted sliding windows
 
-1.  Calculate Fst per locus with Kirkpatrick's equation: Fst = (p1 – p2)^2 / (4 pBar qBar).  Nothing fancy, just a straight-up Fst calculation per line of the vcf file.  You get to add weighted sliding windows later, then permute etc. to find significance after that. `vcf2fst_per_locus.pl`
+Fst = (p1 – p2)^2 / (4 pBar qBar)
+
+1.  Calculate Fst per locus: `vcf2fst_per_locus.pl`
+2.  Smooth those initial values: `fst2gauss_v2.pl`
+3.  Permute the raw values however many times (1,000x, 10,000x): `permute_fst.pl`
+4.  Smooth each permutation using the same commands as in #2 above: `smooth_permuted_fsts.pl`
+5.  Read output of that file into [R] and check the resolution of the distribution. (1000x isn't as resolved as would be nice; try 10,000x)
+6.  Calculate p-values for each permutation: `fst_pvalues.pl`
+7.  Adjust p-vals for FDR rate (Benjamini-Hochberg) in [R]: `p.adj <-p.adjust(pvals$V3,"BH",length(pvals$V3))`
+8.  Extract contigs that remain significant after correction in perl: `fst_sig_pvals.pl`
 
 ***
 
