@@ -20,14 +20,17 @@ Here, we used:
 
 ### BayeScan
 
-- Not necessary to smooth/permute/etc these results.  False discovery rates (FDR) can be calculated
+- Not necessary to smooth/permute/etc these results.  False discovery rates (FDR) can be calculated with packaged scripts (plot_R.r)
 
 1.  Extract population pairs from all_pops.vcf: 
       1.  `extract_two_pops_from_vcf.pl`
       2.  `remove_monomorphs_from_vcf.pl`  (**why is this important?**  i.e., including many data points of Fst = 0 will for sure bias the averages lower.  see email correspondence.)
-2.  Convert vcf to a bayescan-formatted file:
-      1.  `java -jar PGDSpider2-cli.jar -inputfile variants.vcf -inputformat VCF -outputfile variants.bayescan -outputformat GESTE_BAYE_SCAN -spid vcf2bayescan.spid`
+2.  Convert vcf to a bayescan-formatted file (Note: be careful if you go from vcf straight to bayescan!  You might lose your population distinctions and they may be combined into one giant pop with really weird Fst results!)
+      1.  Convert vcf to genepop to retain pop tags: `vcf2genepop.pl vcf='KxM.var.vcf' pops=K,M > KxM.var.genepop`
+      2.  Convert genepop to bayescan: `java -jar PGDSpider2-cli.jar -inputfile KxM.vcf -inputformat GENEPOP -outputfile KxM.bayescan -outputformat GESTE_BAYE_SCAN -spid genepop2bayescan.spid`
 3.  Run bayescan: `bayescan_2.1 KxM.bayescan -threads 12`
+
+
 4.  While BayeScan is running, translate the locus numbers to the locus names, which are inherently more useful for downstream applications.  Luckily this is pretty easy -- just extract the chrom and pos columns from EACH vcf file for EACH pop pair (contig name and positions might be [are] different among files due to the `remove_monomorphs_from_vcf.pl` step.)  Here is a stupid script to just do this for you without any knowledge of awk, etc.: `vcf_extract_chrom_pos.pl`
 5.  Identify outliers in [R] using scripts packaged with BayeScan:
       1.  run full `plot_R.r` to source it
