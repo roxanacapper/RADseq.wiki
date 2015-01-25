@@ -47,8 +47,8 @@ Fst = (p1 – p2)^2 / (4 pBar qBar)
       1.  `extract_two_pops_from_vcf.pl`
       2.  `remove_monomorphs_from_vcf.pl`
 1.  Calculate Fst per locus: `vcf2fst_per_locus.pl`
-2.  Smooth those initial values (this file will be your data): `fst2gauss_v2.pl`
-3.  Permute the **raw** values however many times (1,000x, 10,000x) (this file will be your background): `permute_fst.pl`
+2.  Smooth those initial values (this file will be your data) (window = 100000, step = 100000, 6sigma = 77 SNPs): `fst2gauss_v2.pl`
+3.  Permute the **raw** values however many times (10,000x) (this file will be your background): `permute_fst.pl`
 4.  Smooth each permutation: `smooth_permuted_fsts.pl`
 
 --- waiting ---
