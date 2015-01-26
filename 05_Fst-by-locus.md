@@ -36,6 +36,7 @@ Here, we used:
       2.  `kxm <- plot_bayescan('KxM.baye_fst.txt',0,FDR=0.05)`
       3.  `write(kxm$outliers,file="KxN.outliers",ncolumns=1)`
       4.  Match outliers to key: `bayescan_key_lookup.pl KxM.key KxM.outliers`
+6.  There you go!  Outliers.  
 
 ***
 
@@ -50,9 +51,6 @@ Fst = (p1 – p2)^2 / (4 pBar qBar)
 2.  Smooth those initial values (this file will be your data) (window = 100000, step = 100000, 6sigma = 77 SNPs): `fst2gauss_v2.pl`
 3.  Permute the **raw** values however many times (10,000x) (this file will be your background): `permute_fst.pl`
 4.  Smooth each permutation: `smooth_permuted_fsts.pl`
-
---- waiting ---
-
 5.  Read output of that file into [R] and check the resolution of the distribution. (1000x isn't as resolved as would be nice; try 10,000x)
 6.  Calculate p-values for each permutation: `fst_pvalues.pl`
 7.  Adjust p-vals for FDR rate (Benjamini-Hochberg) in [R]: `p.adj <-p.adjust(pvals$V3,"BH",length(pvals$V3))`
