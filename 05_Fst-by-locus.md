@@ -29,9 +29,8 @@ Here, we used:
       1.  Convert vcf to genepop to retain pop tags: `vcf2genepop.pl vcf='KxM.var.vcf' pops=K,M > KxM.var.genepop`
       2.  Convert genepop to bayescan: `java -jar PGDSpider2-cli.jar -inputfile KxM.vcf -inputformat GENEPOP -outputfile KxM.bayescan -outputformat GESTE_BAYE_SCAN -spid genepop2bayescan.spid`
 3.  Run bayescan: `bayescan_2.1 KxM.bayescan -threads 12`
-
-
-4.  While BayeScan is running, translate the locus numbers to the locus names, which are inherently more useful for downstream applications.  Luckily this is pretty easy -- just extract the chrom and pos columns from EACH vcf file for EACH pop pair (contig name and positions might be [are] different among files due to the `remove_monomorphs_from_vcf.pl` step.)  Here is a stupid script to just do this for you without any knowledge of awk, etc.: `vcf_extract_chrom_pos.pl`
+4.  While BayeScan is running, translate the locus numbers to the locus names, which are inherently more useful for downstream applications.  Luckily this is pretty easy -- just transpose the locus line in the genepop file into a column and split up chrom/pos.  Do this for EACH pop pair -- the contig name/positions ARE different among files due to the `remove_monomorphs_from_vcf.pl` step.)  Here is a stupid script to just do this for you without any knowledge of awk, etc.: 
+     1.  Make key: `match_genepop_locus_names_to_bayescan_index.pl in.genepop out.key`
 5.  Identify outliers in [R] using scripts packaged with BayeScan:
       1.  run full `plot_R.r` to source it
       2.  `kxm <- plot_bayescan('KxM.baye_fst.txt',0,FDR=0.05)`
