@@ -35,6 +35,7 @@ Here, we used:
       1.  run full `plot_R.r` to source it
       2.  `kxm <- plot_bayescan('KxM.baye_fst.txt',0,FDR=0.05)`
       3.  `write(kxm$outliers,file="KxN.outliers",ncolumns=1)`
+      4.  Match outliers to key: `bayescan_key_lookup.pl KxM.key KxM.outliers`
 
 ***
 
